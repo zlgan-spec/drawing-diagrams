@@ -10,6 +10,12 @@
 
 ![一张图怎么从来源变成成品](assets/how-it-works.zh.png)
 
+## 适用范围
+
+擅长一张回答一个问题的解释性图：流程、状态、层级、对比、小型关系图，十来个节点以内，放幻灯片、文章、帖子或 SOP。
+
+不适合架构图、时序图、ER 和数据模型、状态很多的状态机，也不适合想用一张图回答好几个问题的业务全景图。这些请用 [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)：54 种图型模板、可换品牌的样式和几何检查。本 skill 就是从它收窄而来，agent 遇到这类需求会直接说明并指过去，而不是把复杂系统硬塞进一张紧凑的图里。
+
 ## 安装
 
 任何能读 `SKILL.md` 目录的 agent（Claude Code、Codex、Cursor 等）：

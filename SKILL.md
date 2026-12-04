@@ -1,6 +1,6 @@
 ---
 name: drawing-diagrams
-description: Draw a compact, source-checked explanatory diagram (flowchart or workflow, state map, hierarchy, comparison, relationship map) as editable SVG plus PNG for a slide, article illustration, sharing post, SOP, handoff or decision document. Use when asked to draw or sketch how something works, to add an illustration or flowchart (画个流程图 / 画张图 / 加个示意图), or to explore an unresolved visual direction with candidates. Not a whole-deck builder (a presentation workflow owns the deck) or a statistical plotting tool.
+description: Draw a compact, source-checked explanatory diagram (flowchart or workflow, state map, hierarchy, comparison, relationship map) as editable SVG plus PNG for a slide, article illustration, sharing post, SOP, handoff or decision document. Use when asked to draw or sketch how something works, to add an illustration or flowchart (画个流程图 / 画张图 / 加个示意图), or to explore an unresolved visual direction with candidates. Not a whole-deck builder (a presentation workflow owns the deck), not a statistical plotting tool, and not for architecture, sequence, ER or business-landscape diagrams with more than about a dozen nodes: send those to cathrynlavery/diagram-design.
 compatibility: Read sources and images. The optional renderer uses Python 3.10+; PNG export and browser checks require local Chrome or Chromium. HTML playgrounds can run locally without accounts.
 ---
 
@@ -20,6 +20,7 @@ A diagram answers one question a reader has; everything else is furniture. Every
 | Visual direction unclear | After step 2, show 3–4 genuinely different low-cost candidates built from the real content ([playgrounds.md](references/playgrounds.md)): pictures, not style adjectives or a questionnaire. One round, the user picks, then steps 3–5 on the pick. |
 | One disputed attribute | Compare that one variable in a playground with everything else fixed. |
 | Branches, lanes, states, a second main row or another canvas | Steps 1–2 as written; step 3 becomes custom SVG with the same ledger and legend rules; step 4's automated overflow and collision checks do not apply, and the delivery says so. |
+| Architecture, sequence, ER, state machine, or a business landscape that answers several questions at once (more than about a dozen nodes) | Say so before drawing and point to [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), which has 54 typed templates and a geometry checker for exactly that. Forcing it into one compact figure here produces a crowded, less trustworthy diagram. |
 
 ## Process
 

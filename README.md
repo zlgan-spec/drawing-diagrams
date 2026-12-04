@@ -10,6 +10,12 @@ The skill makes the agent read the actual sources first, write a ledger (reading
 
 ![How a diagram goes from sources to a finished image](assets/how-it-works.en.png?v=2)
 
+## Scope
+
+Good at one explanatory figure that answers one question: a workflow, a state map, a hierarchy, a comparison, a small relationship map, up to about a dozen nodes, for a slide, an article, a post or an SOP.
+
+Not the tool for architecture diagrams, sequence diagrams, ER or data models, state machines with many transitions, or a business landscape that tries to answer several questions in one picture. For those, use [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design): 54 typed templates, a brandable style guide and a geometry checker. This skill was adapted from it and deliberately narrowed; the agent will say so and point there instead of squeezing a complex system into one compact figure.
+
 ## Install
 
 Any agent that reads `SKILL.md` folders (Claude Code, Codex, Cursor and others):

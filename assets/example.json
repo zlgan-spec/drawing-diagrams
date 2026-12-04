@@ -1,0 +1,286 @@
+{
+  "title": "Matt Pocock’s skills: how they connect",
+  "subtitle": "From idea to review, with skills for each step",
+  "footer_left": "Selected skills · Use the parts you need",
+  "footer_right": "Improve the environment for the next run",
+  "sources": {
+    "grill": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grilling/SKILL.md",
+    "docs": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/grill-with-docs/SKILL.md",
+    "domain": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/domain-modeling/SKILL.md",
+    "spec": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/to-spec/SKILL.md",
+    "tickets": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/to-tickets/SKILL.md",
+    "build": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/implement/SKILL.md",
+    "parallel": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/implement-spec/SKILL.md",
+    "tdd": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/tdd/SKILL.md",
+    "review": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/code-review/SKILL.md",
+    "pr": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/pr/SKILL.md",
+    "retro": "https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/retro/SKILL.md",
+    "sequence": "Editorial ordering: the left-to-right arrows are this diagram's reading order, not an automatic command chain; retro proposals need human approval (see the retro skill). Stated by the diagram author, not taken from the sources."
+  },
+  "nodes": [
+    {
+      "id": "idea",
+      "row": "main",
+      "label": "Idea",
+      "value": "",
+      "evidence": [
+        "sequence"
+      ],
+      "kind": "peach",
+      "weight": 0.55,
+      "pill": true
+    },
+    {
+      "id": "clarify",
+      "row": "main",
+      "label": "grill-me /\ngrill-with-docs",
+      "value": "Find blind spots;\nhumans decide",
+      "evidence": [
+        "grill",
+        "docs"
+      ],
+      "kind": "green",
+      "weight": 1.5,
+      "pill": false
+    },
+    {
+      "id": "spec",
+      "row": "main",
+      "label": "to-spec",
+      "value": "Capture requirements\n& decisions",
+      "evidence": [
+        "spec"
+      ],
+      "kind": "green",
+      "weight": 1.05,
+      "pill": false
+    },
+    {
+      "id": "tickets",
+      "row": "main",
+      "label": "to-tickets",
+      "value": "Split into testable\noutcomes",
+      "evidence": [
+        "tickets"
+      ],
+      "kind": "green",
+      "weight": 1.1,
+      "pill": false
+    },
+    {
+      "id": "build",
+      "row": "main",
+      "label": "implement /\nimplement-spec",
+      "value": "Build; parallelize\nready tickets",
+      "evidence": [
+        "build",
+        "parallel"
+      ],
+      "kind": "green",
+      "weight": 1.7,
+      "pill": false,
+      "sections": [
+        {
+          "label": "implement",
+          "value": "Build from a spec or tickets"
+        },
+        {
+          "label": "implement-spec",
+          "value": "Parallelize ready tickets"
+        }
+      ]
+    },
+    {
+      "id": "pr",
+      "row": "main",
+      "label": "pr",
+      "value": "Show evidence\n& merge risk",
+      "evidence": [
+        "pr"
+      ],
+      "kind": "purple",
+      "weight": 0.95,
+      "pill": false
+    },
+    {
+      "id": "human",
+      "row": "main",
+      "label": "Human\nreview",
+      "value": "",
+      "evidence": [
+        "pr"
+      ],
+      "kind": "peach",
+      "weight": 0.85,
+      "pill": true
+    },
+    {
+      "id": "grilling",
+      "row": "support",
+      "label": "grilling",
+      "value": "Probe unresolved\ndecisions",
+      "evidence": [
+        "grill"
+      ],
+      "kind": "purple",
+      "weight": 1,
+      "pill": false
+    },
+    {
+      "id": "domain",
+      "row": "support",
+      "label": "domain-modeling",
+      "value": "Record terms\n& decisions",
+      "evidence": [
+        "domain"
+      ],
+      "kind": "purple",
+      "weight": 1,
+      "pill": false
+    },
+    {
+      "id": "tdd",
+      "row": "support",
+      "label": "tdd",
+      "value": "Failing test →\npassing code",
+      "evidence": [
+        "tdd"
+      ],
+      "kind": "purple",
+      "weight": 1,
+      "pill": false
+    },
+    {
+      "id": "review",
+      "row": "support",
+      "label": "code-review",
+      "value": "Two reviews:\nstandards, spec",
+      "evidence": [
+        "review"
+      ],
+      "kind": "purple",
+      "weight": 1,
+      "pill": false
+    },
+    {
+      "id": "retro",
+      "row": "support",
+      "label": "retro",
+      "value": "Find waste; prevent\nrepeat errors",
+      "evidence": [
+        "retro"
+      ],
+      "kind": "green",
+      "weight": 1,
+      "pill": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "idea",
+      "to": "clarify",
+      "kind": "flow",
+      "evidence": [
+        "sequence"
+      ]
+    },
+    {
+      "from": "clarify",
+      "to": "spec",
+      "kind": "flow",
+      "evidence": [
+        "sequence"
+      ]
+    },
+    {
+      "from": "spec",
+      "to": "tickets",
+      "kind": "flow",
+      "evidence": [
+        "sequence"
+      ]
+    },
+    {
+      "from": "tickets",
+      "to": "build",
+      "kind": "flow",
+      "evidence": [
+        "sequence"
+      ]
+    },
+    {
+      "from": "build",
+      "to": "pr",
+      "kind": "flow",
+      "evidence": [
+        "sequence"
+      ]
+    },
+    {
+      "from": "pr",
+      "to": "human",
+      "kind": "flow",
+      "evidence": [
+        "sequence"
+      ]
+    },
+    {
+      "from": "clarify",
+      "to": "grilling",
+      "kind": "call",
+      "evidence": [
+        "grill"
+      ]
+    },
+    {
+      "from": "clarify",
+      "to": "domain",
+      "kind": "call",
+      "evidence": [
+        "docs"
+      ]
+    },
+    {
+      "from": "build",
+      "to": "tdd",
+      "kind": "call",
+      "evidence": [
+        "build"
+      ]
+    },
+    {
+      "from": "build",
+      "to": "review",
+      "kind": "call",
+      "evidence": [
+        "build"
+      ]
+    },
+    {
+      "from": "spec",
+      "to": "build",
+      "kind": "shortcut",
+      "label": "Small scope: build directly",
+      "evidence": [
+        "build"
+      ]
+    },
+    {
+      "from": "human",
+      "to": "retro",
+      "kind": "flow",
+      "evidence": [
+        "sequence"
+      ]
+    },
+    {
+      "from": "retro",
+      "to": "idea",
+      "kind": "feedback",
+      "evidence": [
+        "sequence"
+      ]
+    }
+  ],
+  "reading_goal": "Understand how selected skills connect, and how execution calls testing/review; not an exhaustive catalog or automatic command chain."
+}

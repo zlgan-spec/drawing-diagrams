@@ -1,0 +1,47 @@
+# drawing-diagrams
+
+[English](README.md) · [中文](README.zh-CN.md)
+
+An agent skill that turns a verified process into a compact explanatory diagram, as editable SVG plus PNG: a workflow for a slide, an illustration for an article, a sharing post, an SOP or a decision document.
+
+The skill makes the agent read the actual sources first, write a ledger (reading goal, every arrow with its source, what was left out), render with a small deterministic renderer, and review the export itself before delivering. The renderer owns geometry and checks; the judgement about meaning stays with the model and the reader. Labels come out in the language of the request.
+
+## How it works
+
+![How a diagram goes from sources to a finished image](assets/how-it-works.en.png?v=2)
+
+## Install
+
+Any agent that reads `SKILL.md` folders (Claude Code, Codex, Cursor and others):
+
+```bash
+npx skills@latest add zlgan-spec/drawing-diagrams
+```
+
+Or copy the folder by hand:
+
+```bash
+git clone https://github.com/zlgan-spec/drawing-diagrams.git ~/.claude/skills/drawing-diagrams
+```
+
+Rendering to PNG needs Python 3.10+ and a local Chrome or Chromium; `--svg-only` works without a browser. No accounts, no network calls.
+
+## Use
+
+Ask for a diagram the way you would ask a colleague: "draw how this release process works", "add an illustration of the onboarding flow". The agent frames the question, verifies the relationships against the sources, writes a scene file, renders it, and hands back the PNG, the SVG, the scene file and the list of checks it did not run.
+
+```bash
+python3 scripts/render.py scene.json --out /absolute/path/name-v1
+```
+
+`assets/example.json` is a complete scene to copy from; `scripts/test_render.py` runs the renderer's regression tests.
+
+## What is inside
+
+![How the parts of the repo work together](assets/what-is-inside.en.png)
+
+## Credits and license
+
+Adapted from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (MIT); the deliberate departures are listed in `references/diagram-types.md`. The visual exploration ideas follow the controlled-comparison approach described in `references/playgrounds.md`.
+
+MIT License, see `LICENSE`.

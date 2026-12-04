@@ -38,7 +38,7 @@ python3 scripts/render.py scene.json --out /absolute/path/name-v1
 
 ## 由什么组成
 
-![仓库里的东西如何配合](assets/what-is-inside.zh.png)
+![仓库里的东西如何配合](assets/what-is-inside.zh.png?v=2)
 
 ## 出处与许可
 

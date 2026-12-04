@@ -38,7 +38,7 @@ python3 scripts/render.py scene.json --out /absolute/path/name-v1
 
 ## What is inside
 
-![How the parts of the repo work together](assets/what-is-inside.en.png)
+![How the parts of the repo work together](assets/what-is-inside.en.png?v=2)
 
 ## Credits and license
 

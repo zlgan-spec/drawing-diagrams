@@ -1,0 +1,49 @@
+{
+  "font_family": "Arial, Helvetica, sans-serif",
+  "palette": {
+    "green": [
+      "#edf7d9",
+      "#89bf54",
+      "#194513"
+    ],
+    "purple": [
+      "#ece8fc",
+      "#9a89e8",
+      "#29168e"
+    ],
+    "peach": [
+      "#fff0e6",
+      "#ed9777",
+      "#c74e19"
+    ],
+    "gray": [
+      "#f1f3f4",
+      "#a3abb1",
+      "#4a545d"
+    ],
+    "yellow": [
+      "#fff5d9",
+      "#d4ad55",
+      "#795b14"
+    ]
+  },
+  "type": {
+    "node_label": 30,
+    "node_body": 23
+  },
+  "connector": {
+    "radius": 20,
+    "gap": 8
+  },
+  "footer": {
+    "margin": 40,
+    "bottom": 40,
+    "itemGap": 24,
+    "swatchGap": 8
+  },
+  "composition": {
+    "outer": 40,
+    "titleGap": 16,
+    "sectionGap": 32
+  }
+}

@@ -15,14 +15,13 @@ import tempfile
 import unicodedata
 
 W, H = 2100, 900
-PALETTE = {'green': ('#edf7d9', '#89bf54', '#194513'),
-           'purple': ('#ece8fc', '#9a89e8', '#29168e'),
-           'peach': ('#fff0e6', '#ed9777', '#c74e19'),
-           'gray': ('#f1f3f4', '#a3abb1', '#4a545d'),
-           'yellow': ('#fff5d9', '#d4ad55', '#795b14')}
+TOKENS = json.loads((Path(__file__).parents[1]/'assets/visual-tokens.json').read_text())
+PALETTE = TOKENS['palette']
+LABEL_SIZE, BODY_SIZE = TOKENS['type']['node_label'], TOKENS['type']['node_body']
+FONT_FAMILY = TOKENS['font_family']
 
 
-def rounded_route(d, radius=20):
+def rounded_route(d, radius=TOKENS['connector']['radius']):
     """Round polyline corners while preserving the original route endpoints."""
     if 'C' in d or 'Q' in d:
         return d
@@ -48,7 +47,7 @@ def rounded_route(d, radius=20):
     return ' '.join(result)
 
 
-def gapped_route(d, gap=8):
+def gapped_route(d, gap=TOKENS['connector']['gap']):
     """Inset endpoints along their tangents, leaving visible space around nodes."""
     commands = [(op, list(map(float, re.findall(r'-?(?:\d+\.?\d*|\.\d+)', raw))))
                 for op, raw in re.findall(r'([MLHVQC])([^MLHVQC]*)', d)]
@@ -287,30 +286,30 @@ def svg_scene(scene):
             sections = n['sections']
             sh = h/len(sections)
             for i, section in enumerate(sections):
-                label_lines = wrap(section['label'],w-32,30)
-                value_lines = wrap(section.get('value',''),w-32,23)
+                label_lines = wrap(section['label'],w-32,LABEL_SIZE)
+                value_lines = wrap(section.get('value',''),w-32,BODY_SIZE)
                 used = len(label_lines)*35+len(value_lines)*29
                 if used > sh-12:
                     raise ValueError('Section text too long in '+n['id'])
                 yy=y+i*sh+(sh-used)/2+28
                 for ss in label_lines:
-                    text(x+w/2,yy,ss,30,True,color=ink,limit=(x+12,y+i*sh+3,w-24,sh-6));yy+=35
+                    text(x+w/2,yy,ss,LABEL_SIZE,True,color=ink,limit=(x+12,y+i*sh+3,w-24,sh-6));yy+=35
                 for ss in value_lines:
-                    text(x+w/2,yy,ss,23,limit=(x+12,y+i*sh+3,w-24,sh-6));yy+=29
+                    text(x+w/2,yy,ss,BODY_SIZE,limit=(x+12,y+i*sh+3,w-24,sh-6));yy+=29
                 if i:
                     elements.append(f'<path d="M {x+18} {y+i*sh} H {x+w-18}" stroke="#b0b8a1" stroke-width="1"/>')
             continue
-        labels=wrap(n['label'],w-32,30)
-        body=wrap(n.get('value',''),w-32,23) if n.get('value') else []
+        labels=wrap(n['label'],w-32,LABEL_SIZE)
+        body=wrap(n.get('value',''),w-32,BODY_SIZE) if n.get('value') else []
         used=len(labels)*35+(14 if body else 0)+len(body)*29
         if used > h-24:
             raise ValueError(f'Too much text in {n["id"]}; shorten text, increase its weight or reduce scope.')
         yy=y+(h-used)/2+29
         for s in labels:
-            text(x+w/2,yy,s,30,True,color=ink,limit=(x+12,y+8,w-24,h-16));yy+=35
+            text(x+w/2,yy,s,LABEL_SIZE,True,color=ink,limit=(x+12,y+8,w-24,h-16));yy+=35
         yy+=9
         for s in body:
-            text(x+w/2,yy,s,23,limit=(x+12,y+8,w-24,h-16));yy+=29
+            text(x+w/2,yy,s,BODY_SIZE,limit=(x+12,y+8,w-24,h-16));yy+=29
     elements.append('</g><g data-layout-region="header">')
     if scene.get('show_header',True):
         text(50,66,scene['title'],42,True,anchor='start',limit=(40,15,2020,70))
@@ -343,14 +342,14 @@ def svg_scene(scene):
             x += widths[kind]
     elements.append('</g>')
     accessible='<title id="'+prefix+'-title">'+html.escape(scene['title'])+'</title><desc id="'+prefix+'-desc">'+html.escape(scene.get('description') or scene.get('subtitle') or 'Selected relationships and outcomes; see the accompanying source ledger for scope.')+'</desc>'
-    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="900" viewBox="0 0 2100 900" font-family="Arial, Helvetica, sans-serif"><defs><marker id="arrow" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 12 4.5, 0 9" fill="#858585"/></marker></defs><rect width="2100" height="900" fill="white"/>'+''.join(elements)+'</svg>'
-    svg=svg.replace('font-family="Arial, Helvetica, sans-serif">','font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="'+prefix+'-title '+prefix+'-desc">'+accessible,1)
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="900" viewBox="0 0 2100 900" font-family="' + FONT_FAMILY + '"><defs><marker id="arrow" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 12 4.5, 0 9" fill="#858585"/></marker></defs><rect width="2100" height="900" fill="white"/>'+''.join(elements)+'</svg>'
+    svg=svg.replace('font-family="' + FONT_FAMILY + '">','font-family="' + FONT_FAMILY + '" role="img" aria-labelledby="'+prefix+'-title '+prefix+'-desc">'+accessible,1)
     return svg.replace('id="arrow"','id="'+prefix+'-arrow"').replace('url(#arrow)','url(#'+prefix+'-arrow)')
 
 
 CHECK_JS = '<script>'+Path(__file__).with_name('footer_layout.js').read_text()+Path(__file__).with_name('composition_layout.js').read_text()+'''
 
-(async()=>{await document.fonts.ready;layoutDiagramFooter(document.querySelector('svg'));const composition=layoutDiagramComposition(document.querySelector('svg'));const errors=[...composition.errors];
+(async()=>{await document.fonts.ready;layoutDiagramFooter(document.querySelector('svg'), '''+json.dumps(TOKENS['footer'])+''');const composition=layoutDiagramComposition(document.querySelector('svg'), '''+json.dumps(TOKENS['composition'])+''');const errors=[...composition.errors];
 for(const e of document.querySelectorAll('text[data-bounds]')){
 const [x,y,w,h]=e.dataset.bounds.split(' ').map(Number), b=e.getBBox();
 if(b.x<x-1||b.y<y-1||b.x+b.width>x+w+1||b.y+b.height>y+h+1)errors.push('Text overflow: '+e.textContent);

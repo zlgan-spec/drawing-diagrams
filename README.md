@@ -42,6 +42,8 @@ python3 scripts/render.py scene.json --out /absolute/path/name-v1
 
 `assets/example.json` is a complete scene to copy from; `scripts/test_render.py` runs the renderer's regression tests.
 
+Shared visual values live in `assets/visual-tokens.json`, used by the renderer and available to custom SVG layouts. Delivery is checked for meaning, geometry and readability at the intended size; automated checks cover only part of that review.
+
 ## What is inside
 
 ![How the parts of the repo work together](assets/what-is-inside.en.png?v=4)

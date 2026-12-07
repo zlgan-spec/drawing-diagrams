@@ -22,6 +22,8 @@ Outputs: `.svg`, `.png`, `.report.json`. Existing outputs are refused; choose a 
 
 The preset fits 2–8 main nodes and at most 5 supports. These are renderer limits, not a rule for deciding the content. Give one caller at most two supports (merge related references into one node with two lines); a third call is rejected. When a support is pushed right of its caller, its elbow may cross another caller's vertical line at a right angle; that is readable, a diagonal is not. If labels do not fit, shorten honestly or adjust width allocation; the renderer will not silently shrink text.
 
+Shared palette, node text sizes, connector clearance and browser-layout options come from `assets/visual-tokens.json`. Reuse those values for custom SVG; the preset coordinates and capacity remain fixed. The defaults below describe the shipped tokens.
+
 ## Text budget
 
 The renderer measures text with a unit per character: a CJK character is 1 unit, any other character 0.55. A line fits when `units × font size ≤ node width − 32`. Node labels use 30 px, body text 23 px. It wraps on spaces, breaks a long run of CJK characters per character, and drops the space before a single CJK character, so break lines yourself with `\n`.

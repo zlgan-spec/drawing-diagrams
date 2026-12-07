@@ -1,49 +1,86 @@
 # Visual standard
 
-Use this as the series starting style; match an explicit reference when supplied. Keep source meaning separate from visual treatment.
+## Select and verify meaning
 
-## Shared values and reusable parts
+State one reading goal: what should the reader understand or decide? Keep the dominant transformation, necessary decisions, handoffs and feedback. Retain conditions that change the next action. A named skill does not earn a node merely by appearing in the source; an overview is not a catalog.
 
-Read [visual-tokens.json](../assets/visual-tokens.json) for the palette (fill, outline, ink), font family, node text sizes, connector rounding/clearance, footer spacing and composition gaps. The renderer consumes these values; reuse them in custom SVG. Values use the preset's 2100×900 coordinate system. Adapt them together for another canvas while checking readability at the destination width. Layout coordinates belong to each figure, not the shared tokens.
+Check coverage before compression. An end-to-end brief may need planning, execution, evidence and improvement; a focused brief may need one phase. Record exclusions rather than silently narrowing the brief. For experienced readers, expose concrete mechanisms and outcomes rather than motivational claims. Preserve names, optionality, direction and attribution; verify both nodes and arrows against actual sources. Keep evidence, omissions, editorial ordering and version differences in the ledger, outside the artwork.
 
-Reuse a few parts: node name/body, connector/label, meaningful group boundary, legend and footer. Use flat pale fills, crisp type, restrained organic outlines and gently rounded connectors on white. Keep typography sans-serif, or monospaced names with sans-serif descriptions. Use a small spacing scale for node padding and comparable gaps. Let the content determine the canvas and arrangement.
+## Relationships and visible groups
 
-## Meaning and structure
+Classify each relationship before routing: progression, actual invocation, dependency, choice, feedback or artifact association. Record its source and timing. A suggested order is not automatic chaining. A shared caller does not establish parallel work, alternatives or a later join. Show joins only where outputs actually reunite. For a subprocess, account for entry, internal order, successful completion and any rejection/rework path. Connect completion back to the outer continuation, or show an explicit completion boundary; an incoming arrow alone leaves a false dead end. A later mainline arrow must not appear to bypass required internal work.
 
-Classify relationships before drawing:
+Show methods used during a step, including iterative loops, through local placement and explicit relationships; distinguish them from checks performed afterward. Associate a document template with its artifact or delivery stage rather than implying that a review calls it. Preserve these distinctions in the drawing itself; explanatory prose outside the diagram cannot repair misleading topology.
 
-| Meaning | Visible treatment / preset support |
+Keep one recognizable main reading path. For wide overview diagrams, first try a continuous horizontal progression with locally attached support below or beside its owner. Use the width for useful content rather than tall phase columns with empty interiors. Preserve coverage while shortening labels; density means more useful information per reading step, not smaller text or crowded lines. Show shortcuts above the main path and feedback around the perimeter when warranted, without confusing their meaning. Choose another structure when the relationships require it.
+
+## Grouping and container threshold
+
+Use large enclosing frames sparingly. Default to alignment, proximity and whitespace; add a short heading or subtle separator when a phase needs identification. A frame must express a meaningful subprocess, ownership or system boundary that becomes unclear without it. Naming a candidate “three groups” does not make the groups visible.
+
+| Content need | Preferred structure |
 | --- | --- |
-| Progression | Solid arrow; `flow`. A reading order is editorial unless the source establishes sequence. |
-| Invocation or supporting method | Place near its owner, with dashed `call`; preserve whether it happens during or after the step. |
-| Optional shortcut | `shortcut` above the main route; state the condition that permits skipping. |
-| Feedback | Return to the actual re-entry point; preset `feedback` returns from support to main. |
-| Dependency, choice or artifact association | Use explicit labels and an appropriate custom structure; the preset has no dedicated edge kind. |
+| Sequence already clear | Nodes and connectors, no enclosing frame |
+| Phase cue only | Short heading and whitespace; optional light divider |
+| Genuine multi-node subprocess | Local rounded container with a clear entry and exit |
+| Cross-role or cross-system handoffs | Swimlanes |
+| Parallel paths needing comparison | Aligned columns or restrained bands |
+| Multiple nesting levels | Split the diagram first; if essential, de-emphasize outer boundaries |
 
-Placement alone proves neither sequence nor parallel execution. Show a join only when outputs actually reunite. Give subprocesses a completion boundary or continuation and any consequential rejection/rework path. Preserve these meanings in the drawing; prose outside it cannot repair false topology.
+Remove a frame if removing it loses no useful boundary information. Avoid oversized single-node containers or framing every phase for uniformity. Complexity alone does not justify more boxes. Fit retained frames closely enough to explain ownership without squeezing connector space. For internal methods, a local support band is often enough. Keep phase grouping spatial and color roles semantic. In self-review, compare the framed version with the same content without frames; retain only boundaries that improve reading.
 
-Group by proximity, alignment and whitespace first. Add a frame only for a real subprocess, ownership or system boundary. Fit it to the relevant nodes and show its entry/exit where applicable. Remove a frame when its removal loses no boundary information.
+## Established appearance and typography
 
-## Color and emphasis
+Use a clean editorial diagram with subtle hand-drawn linework: gently rounded connectors, slightly organic single-line outlines, precise alignment, white canvas and flat pale fills. Keep text crisp and fills uniform. Avoid raster texture, hatching, gradients, shadows and decorative illustrations. Organic variations must be deterministic and restrained; geometry and legibility take priority.
 
-| Role | Token kind |
-| --- | --- |
-| Actual input, outcome or workflow boundary | `peach` |
-| Main action or execution step | `green` |
-| Supporting method, check or evidence | `purple` |
-| Background, prerequisite or reference context | `gray` |
-| Consequential condition, risk or exception | `yellow` |
+Use this as the series starting style, not a universal personal preference. Match an explicit reference; use visual exploration for unresolved decisions. Hold settled attributes fixed during comparisons. Inspect `assets/accepted-reference.png` for density and hierarchy when a reference is allowed, not for a mandatory topic or node count.
 
-Use only the roles needed; preserve meanings across candidates. Brand requirements may override exact colors. Keep labels and placement understandable in grayscale. When multiple colors encode roles, include a compact bottom-right legend with a swatch and a complete category name for every used role. Omit a redundant single-role legend. Keep brief qualifications bottom-left, footers single-line and unboxed, provenance outside the artwork.
+Use either sans-serif throughout or monospaced node names with sans-serif descriptions. Keep serif titles and sketch lettering out of this series. Give each node a visibly stronger name and one concrete value statement, usually one or two short lines. Use plain language for mixed audiences. Make the title identify the subject and match the actual scope. Shorten before shrinking type; retain consequential conditions. Group alternatives within one box only when their relationship supports it.
 
-Add an icon or marker only when it contributes meaning beyond text, color and position; check glyph fallback. Keep one recognizable main reading path. Use stronger node names and concise descriptions; shorten honestly before reducing type. Preserve conditions that change the reader's next action.
+## Semantic color library
 
-## Geometry and routing
+Choose roles before palette tokens. Record the mapping and color-count rationale in the ledger. Read `assets/visual-tokens.json` for exact palette values (fill, outline, ink), font family, node text sizes, connector clearance and browser-layout spacing. The renderer reads this file; reuse its values for custom SVG, adapting sizes to the destination. Keep layout and wording driven by the content; aesthetic palette variants must preserve role meanings.
 
-Measure rendered glyph bounds rather than character counts for final alignment. Use consistent padding and comparable edge-to-edge gaps. Align footer visible edges to the same outer margin and pack legend items with equal gaps; the footer helper accepts the shared token options. Use [composition.md](composition.md) for measured header/body/footer balance and canvas adaptation.
+| Role | Renderer kind | Default appearance | Short legend |
+| --- | --- | --- | --- |
+| Actual input, outcome or workflow boundary | peach | Pale coral, dark orange text | Start/End |
+| Main action or execution step | green | Pale sage, dark green text | Workflow steps |
+| Supporting method, check or evidence | purple | Pale lavender, dark purple text | Methods, checks & evidence |
+| Background, prerequisite or reference context | gray | Pale gray, dark gray text | Context |
+| Consequential condition, risk or exception | yellow | Pale amber, dark amber text | Caution |
 
-Route short, direct connectors through reserved space. Meet node edge centers when practical; leave consistent endpoint clearance, including arrow tips. Preserve enough straight terminal length for visible arrow direction after rounding. Use the nearest unobstructed return side; distinguish crossings from joins. Inspect at the final reading width.
+Use one color for one role, two for a useful contrast, and a third only when another distinct role helps reading. For more than three, first consider grouping and short headings. Count node-role colors, not neutral text or connectors. This is an available library, not a requirement to use all five colors. Coral suits actual start/end nodes when they clarify the process; invent no nodes merely to use it. Keep role meanings consistent within the diagram and across candidates. Brand requirements may override tokens. Labels and placement must remain intelligible in grayscale.
 
-Paint background/groups, connectors, masked connector labels, then nodes. Keep lines clear of text. Put a connector label beside its longest straight segment, consistently above horizontal lines or beside vertical ones, 6–10 units from the stroke and at least 12 units from node edges. Keep labels off bends and arrowheads. Use muted text smaller than node bodies, with an opaque background mask; measure masks against every route and node in custom SVG. Shorten or reposition a label before changing layout. Attach notes to what they qualify or put them in the footer.
+When multiple colors encode roles, put a compact legend at the bottom right of every exported diagram: a matching flat-color swatch plus a concise, semantically complete label for each used role, on one line, without a background box. Omit unused roles and a redundant single-role legend. Keep any brief qualification at the bottom left. Prose naming colors or explaining them elsewhere does not replace the legend. Name the actual categories in this diagram; library labels are examples, not compulsory copy. Use two or more words when needed: “Support” alone leaves the reader asking what is supported. Preserve meaning before brevity, and allocate enough legend width instead of forcing one-word labels. Verify swatches and labels against actual node fills in each candidate and SVG/PNG export.
 
-The final-export gates in `SKILL.md` apply to every layout. Report measured checks separately from source and visual review.
+## Emoji and emphasis
+
+Use no emoji by default. Add one restrained marker type to a small selected subset only when it helps identify a meaningful exception, reader entry point or verified takeaway beyond what color and position already convey. Keep its meaning consistent and explain it once if ambiguous. Names and arrows must remain understandable without it. Inspect glyph fallback and spacing.
+
+Record the use/omission rationale in the ledger. If removal loses no information or useful emphasis, omit it. Audience-usefulness marks need evidence; friendliness alone does not justify stars or recommendations. Honor explicit marker requests while preserving a clear meaning.
+
+## Whole-figure rhythm
+
+Compose invisible node, local-group, whole-diagram, footer and header regions; these are layout groups, not extra frames. Give each parent ownership of its padding and gaps. Measure real bounds, balance the body between header and footer, and preserve readable text. For target-size adaptation, uneven whole-figure whitespace or helper integration, use [composition.md](composition.md).
+
+## Geometry, routing and delivery
+
+Define a small spacing scale before layout: a base unit (for example 8), outer padding, node padding, adjacent-node gap, section gap, swatch-to-label gap and legend-item gap. Reuse these tokens across comparable elements and variants; do not position each by eye. Start with compact values and increase only for legibility. Use equal left/right outer padding and equal top/bottom outer padding; when the brief asks for all four to match, use one outer-padding token. Existing approved layouts may retain their content geometry during a local footer fix.
+
+For footers, left-align the left note and right-align the complete legend/right note to the same outer-padding token. Measure actual rendered glyph bounds, not label character counts or fixed-width columns. Pack legend items with an equal small gap from each label's visible end to the next swatch, with no trailing spacer. Keep swatch-to-label gaps consistent too. Check actual visible edge distances after export. The bundled footer helper defaults to 40 units outer/bottom padding, 24 between items and 8 between swatch and label; scale these together with the canvas.
+
+Use a spacing grid. Match edge-to-edge gaps and visible line lengths for comparable adjacent steps, including horizontal versus vertical connections, after endpoint clearances. Use a small hierarchy of standard gaps for phase separation. Long-range calls and loops need not equal short connectors; never add detours merely to equalize lengths.
+
+Align the primary node and its continuation on the same center axis when practical. A straight trunk can carry a rounded side branch; do not offset the continuation merely to force a symmetric fan. For genuine multiple outgoing lines, use a rounded shared trunk or symmetric separate ports. Geometry must preserve verified relationship and timing.
+
+Align horizontal connections with left/right edge centers and vertical ones with top/bottom centers. Leave a consistent visible gap at both ends, including arrow tips and circles (8 SVG units in the playground). Use actual path geometry and retain uniform fills. Use consistent bend treatment and the nearest unobstructed return side: a return from below enters the bottom center. Mirror equivalent folded-row turns; balance the composition instead of leaving an unused corner beside a cramped cluster.
+
+Reserve enough connector space before packing nodes: terminal straight segments must remain long enough to show an arrowhead and its direction after rounding. If clearance consumes the connector, increase node separation or simplify routing rather than squeezing bends into the gap. Inspect arrowheads and dashed calls at the actual fit-to-window size, not only source size; a geometrically valid path is insufficient when its direction disappears.
+
+Prefer short direct routes. Keep lines clear of all text, including timeline descriptions.
+
+## Layering and text hierarchy
+
+Paint order is stacking order: background and zones, then connectors, then connector labels on an opaque paper mask, then nodes. A line therefore never crosses node text, a label is never crossed by a line, and a label can never sit inside a node. Text has three visible ranks: node name (bold, largest), node body, connector label (one size smaller, muted colour, slight letter spacing); anything weaker than a label does not go on the canvas. A connector label sits at the midpoint of the connector's longest straight segment, above a horizontal segment or beside a vertical one on a consistent side, with a 6–10 unit gap to the stroke and at least 12 units from any node edge, never on a bend or at the arrowhead. A relation the legend already names needs no label on a parallel line of the same kind. A note belongs to something: fold it into the node it qualifies, attach it as that node's caption, or put it in the footer; no free-floating text. When a label does not fit: shorten it, move it to the longest segment, change side, drop a duplicate, then move a node; never shrink the type. Custom SVG has no renderer check for this, so measure every label mask against every segment and box before export and refuse to deliver on a hit. Inspect crossings and shared segments for false joins, especially where line meanings differ. Solid arrows show progression; dashed arrows show calls/support. Label only relationships whose meaning remains unclear. A curve must not imply an invented dependency. Reject layouts that add bends without improving understanding.
+
+Use 21:9 for Slack/banner overviews, not every diagram. Expand canvas height before sacrificing readability when the destination allows it; the bundled renderer supports only its documented preset. Keep footers single-line, aligned and unboxed. Put provenance, testing limits and rationale outside the diagram. Inspect dense labels, reading order, clipping, contrast, uniform fills, alignment, comparable spacing and legend at intended reading size. Remove anything whose deletion changes no understanding; do not credit an explainer as the original author.

@@ -42,7 +42,7 @@ python3 scripts/render.py scene.json --out /absolute/path/name-v1
 
 `assets/example.json` 是一份完整的场景，可以照着改；`scripts/test_render.py` 跑渲染器的回归测试。
 
-共用视觉参数集中在 `assets/visual-tokens.json`，渲染器直接读取，自定义 SVG 也沿用。最终交付检查事实关系、排版和实际尺寸下的可读性；自动检查只覆盖其中一部分。
+共用视觉参数集中在 `assets/visual-tokens.json`。渲染器直接读取，自定义 SVG 沿用；内容取舍和布局仍按读图目标决定。
 
 ## 由什么组成
 

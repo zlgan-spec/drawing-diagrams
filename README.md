@@ -42,7 +42,7 @@ python3 scripts/render.py scene.json --out /absolute/path/name-v1
 
 `assets/example.json` is a complete scene to copy from; `scripts/test_render.py` runs the renderer's regression tests.
 
-Shared visual values live in `assets/visual-tokens.json`, used by the renderer and available to custom SVG layouts. Delivery is checked for meaning, geometry and readability at the intended size; automated checks cover only part of that review.
+Shared visual values live in `assets/visual-tokens.json`. The renderer reads them directly; custom SVG layouts reuse them without fixing the content or layout.
 
 ## What is inside
 

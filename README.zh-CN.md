@@ -30,6 +30,8 @@ npx skills@latest add zlgan-spec/drawing-diagrams
 git clone https://github.com/zlgan-spec/drawing-diagrams.git ~/.claude/skills/drawing-diagrams
 ```
 
+这条是 Claude Code 的例子。把 `~/.claude/skills` 换成你的 agent 读 skill 的目录：Codex 是 `~/.agents/skills`，其他工具按各自的配置。
+
 导出 PNG 需要 Python 3.10+ 和本机的 Chrome 或 Chromium；没有浏览器用 `--svg-only`。不需要账号，不联网。
 
 ## 用法
@@ -50,6 +52,6 @@ python3 scripts/render.py scene.json --out /absolute/path/name-v1
 
 ## 出处与许可
 
-改编自 [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)（MIT），有意改掉的地方列在 `references/diagram-types.md`。视觉探索的做法参考了 `references/playgrounds.md` 里的受控比较思路。
+改编自 [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)（MIT），有意改掉的地方列在 `references/diagram-types.md`。视觉探索的做法参考了 `references/playgrounds.md` 里的受控比较思路。「黑灰加一个强调色」配色、存储容器、行标注、证据卡片和读图说明，借鉴自 [mksglu/context-mode](https://github.com/mksglu/context-mode) 的 README 配图，规则是重新写的，没有复制代码或图。
 
 MIT 许可，见 `LICENSE`。

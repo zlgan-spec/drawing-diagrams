@@ -19,6 +19,16 @@ Infer where the diagram will be read; do not ask about facts already supplied. U
 
 A destination changes presentation, not source truth or the series identity. Do not force every asset into 21:9, append the same header/footer everywhere, or make the user select fonts again. A text table is often the better small illustration. Supply only the requested diagram asset, not an unsolicited deck, article or dashboard.
 
+## Placing figures in a README or article
+
+When the figures introduce something the reader may adopt (a skill, a tool, a method), plan the set before drawing any one of them:
+
+- **One figure per reader question, in the order the reader asks.** What do I get (a hero with the claim and its numbers, near the top) → is it real (measured results) → why does it hold up (the mechanism at overview) → how exactly (the same mechanism in detail). Skip a question the text answers in one sentence.
+- **Overview and detail share one skeleton**: same rows, same row labels, same positions; the detail figure only opens boxes. The reader learns the layout once.
+- **Figure first, then text that retells it as a scene** ("Say you debug a slow test all afternoon…"), then the link to evidence. The text adds the story and the proof; it does not re-describe the boxes.
+- **A one-line bridge** at the end of a section names the next figure's question ("Next, what happens inside one tool call").
+- **Alt text for every figure**: the claim plus the key numbers, in full sentences, so a reader without the image still gets the argument (scene field `alt`).
+
 ## Compact routing guide
 
 | Reader's question | Structure | Preserve / check |
@@ -40,7 +50,7 @@ These are editorial choices, not additional modes supported by the bundled rende
 
 ## Keep the series compact
 
-Compact means a small visual footprint, not tiny type or incomplete meaning. Use a concrete visual cue when it makes an idea easier to grasp or shortens explanation; avoid decorating every node. Separate semantic decisions from visual treatment. Reuse the established typography, palette meanings, light organic outlines and spacing tokens across types; do not reopen settled style choices because the diagram type changes. Prefer a short title, the diagram, and only a needed qualification/legend in the export. Keep provenance, coverage reasoning and long explanations outside the image. Skip wrapper cards, stage numbers and icons when they add no meaning.
+Compact means a small visual footprint, not tiny type or incomplete meaning. Use a concrete visual cue when it makes an idea easier to grasp or shortens explanation; avoid decorating every node. Separate semantic decisions from visual treatment. Reuse the established typography, palette meanings, light organic outlines and spacing tokens across types; do not reopen settled style choices because the diagram type changes. Prefer a short title, the diagram, and only a needed qualification/legend in the export. Keep provenance, coverage reasoning and long explanations outside the image, apart from a reading note (style.md). Skip wrapper cards, stage numbers and icons when they add no meaning.
 
 Treat complexity as a reading constraint, not a fixed count. At the intended viewing width, the reader should find the main claim, trace the important paths and understand the labels without zooming. If this fails, merge repeated ideas, reduce secondary detail, or separate overview and detail before shrinking type. Never cut a necessary condition merely to meet a numerical budget. Judge useful information per reading step rather than node count or compactness alone.
 
@@ -50,4 +60,6 @@ For any chosen type, verify its semantic invariants above as well as style.md's 
 
 Reviewed 2026-12-04 against [cathrynlavery/diagram-design, commit 8a6398c](https://github.com/cathrynlavery/diagram-design/tree/8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6) (MIT). Consulted its SKILL.md selection and pre-output sections, semantic-patterns.md, output-spec.md, layout-budget.md, primitives-core.md and selected type references: steps, flowchart, state, sequence, swimlane, tree, quadrant, loop, timeline and pyramid.
 
-Adapted the separation of semantic behavior from layout, question-based routing, per-type correctness checks, overview/detail budgeting and static export discipline. This guide is an independently written synthesis, not a vendored catalog, renderer or template. No upstream runtime is installed or required. Keep this skill's sans/mono-name choices, semantic role colors, shared-trunk options, restrained emoji, deterministic outlines and compact margins. Do not inherit upstream's style-setup pause, default serif/mono typography, accent quota, blanket orthogonal-only rule, fixed node limits, summary-card wrapper or displacement filter. Those are different design choices, not missing features here.
+Adapted the separation of semantic behavior from layout, question-based routing, per-type correctness checks, overview/detail budgeting and static export discipline. This guide is an independently written synthesis, not a vendored catalog, renderer or template. No upstream runtime is installed or required. Keep this skill's sans/mono-name choices, semantic role colors, shared-trunk options, restrained emoji, deterministic outlines and compact margins. Do not inherit upstream's style-setup pause, default serif/mono typography, accent quota, blanket orthogonal-only rule, fixed node limits, summary-card wrapper or displacement filter. Those are different design choices, not missing features here. The ink-and-one-accent scheme in style.md is a scoped alternative for figures that make a case; role-colored figures carry no accent.
+
+Reviewed 2026-12-10 against [mksglu/context-mode, commit 143b33c](https://github.com/mksglu/context-mode/tree/143b33c) (Elastic-2.0): its README and the figure sources under `docs/assets/readme/src/`. Adapted, as independently written rules: the store container, row labels, the ink-and-one-accent scheme with a two-part title, evidence cards with source IDs, the four-move reading note, alt text, and the README figure order. Not adopted: its hand-placed coordinates, dark/light pairs, dotted background and 12.5 px body text, which suit a zoomable GitHub page rather than this series.

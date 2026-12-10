@@ -30,6 +30,8 @@ Or copy the folder by hand:
 git clone https://github.com/zlgan-spec/drawing-diagrams.git ~/.claude/skills/drawing-diagrams
 ```
 
+This example is for Claude Code. Replace `~/.claude/skills` with the folder your agent loads skills from: for Codex it is `~/.agents/skills`; other tools follow their own configuration.
+
 Rendering to PNG needs Python 3.10+ and a local Chrome or Chromium; `--svg-only` works without a browser. No accounts, no network calls.
 
 ## Use
@@ -50,6 +52,6 @@ Shared visual values live in `assets/visual-tokens.json`. The renderer reads the
 
 ## Credits and license
 
-Adapted from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (MIT); the deliberate departures are listed in `references/diagram-types.md`. The visual exploration ideas follow the controlled-comparison approach described in `references/playgrounds.md`.
+Adapted from [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) (MIT); the deliberate departures are listed in `references/diagram-types.md`. The visual exploration ideas follow the controlled-comparison approach described in `references/playgrounds.md`. The ink-and-one-accent scheme, store containers, row labels, evidence cards and the reading note were adapted from the README figures of [mksglu/context-mode](https://github.com/mksglu/context-mode) as independently written rules; no code or artwork was copied.
 
 MIT License, see `LICENSE`.

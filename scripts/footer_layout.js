@@ -28,9 +28,18 @@ function layoutDiagramFooter(svg, {margin = 40, bottom = 40, itemGap = 24, swatc
     const b=text.getBBox(), old=Number(text.getAttribute('x'));
     text.setAttribute('x', old + (side==='left' ? margin-b.x : width-margin-b.x-b.width));
   }
+  /* A reading note sits on the bottom margin; the footer line then sits one item gap above its rule. */
+  let floor=height-bottom;
+  const note=svg.querySelector('[data-reading-note]');
+  if (note) {
+    note.removeAttribute('transform');
+    const nb=note.getBBox(), ndy=floor-nb.y-nb.height;
+    note.setAttribute('transform',`translate(0 ${ndy})`);
+    floor=nb.y+ndy-itemGap;
+  }
   const all=[left,right,...items].filter(Boolean);
   if (all.length) {
-    const dy=height-bottom-Math.max(...all.map(e=>{const b=e.getBBox();return b.y+b.height;}));
+    const dy=floor-Math.max(...all.map(e=>{const b=e.getBBox();return b.y+b.height;}));
     for (const e of all) {
       if(e.tagName==='text')e.setAttribute('y',Number(e.getAttribute('y'))+dy);
       else e.setAttribute('transform',e.getAttribute('transform').replace(/ 0\)$/,` ${dy})`));
